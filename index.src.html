@@ -254,6 +254,76 @@ table.plain{border-collapse:collapse;width:100%}table.plain th,table.plain td{te
 .plevels{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}.plevel{background:var(--card,#fff);border:1px solid var(--line,#e5e7ef);border-radius:20px;padding:18px;border-top:5px solid var(--lc)}.lv1{--lc:#2f9e44}.lv2{--lc:#1c7ed6}.lv3{--lc:#7048e8}.lv4{--lc:#e8590c}.lv5{--lc:#c92a2a}.plhead{display:flex;gap:12px;align-items:center;margin-bottom:8px}.plhead h3{margin:0}.plnum{width:38px;height:38px;border-radius:12px;background:var(--lc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.plprog{margin-left:auto;font-weight:700;color:var(--lc)}.pbar{height:6px;border-radius:6px;background:var(--line,#e5e7ef);overflow:hidden;margin-bottom:10px}.pbar i{display:block;height:100%;background:var(--lc)}.plist{margin:0;padding-left:20px}.plist li{margin:4px 0}.plist a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;color:inherit;padding:4px 6px;border-radius:8px}.plist a:hover{background:color-mix(in srgb,var(--lc) 10%,transparent)}.plist small{color:var(--mut,#667)}.pstat{text-align:center;font-size:26px;line-height:1}.pstat small{display:block;font-size:12px;color:var(--mut,#667)}.pwrap .card{margin-bottom:16px}.codebox{border-radius:12px;overflow:hidden;border:1px solid #232a3d;background:#141a2b;margin:6px 0}.codebar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#1d2440;color:#aab3d0;font-size:12px}.codebar .chip{padding:2px 10px;font-size:12px}.codebox pre{margin:0;padding:12px 14px;color:#e6ebff;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}.pio{display:flex;gap:14px;flex-wrap:wrap}.pio>div{flex:1;min-width:180px}.pio p{margin:2px 0 8px}.psamp{width:100%;border-collapse:collapse;margin:8px 0 14px}.psamp th,.psamp td{border:1px solid var(--line,#e5e7ef);padding:6px 10px;text-align:left;vertical-align:top}.psamp pre,.pio pre{margin:0;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}.ped{width:100%;min-height:170px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0f1424;color:#e6ebff;border-radius:12px;padding:12px;border:1px solid #232a3d;tab-size:4;resize:vertical}.pin{width:100%;min-height:70px;font:13px ui-monospace,Menlo,monospace}.pres{margin-top:12px}.pmsg{padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--pri) 8%,transparent)}.pmsg.bad,.pver.bad{background:#fff1f0;border:1px solid #ffc9c4}.pver{padding:12px 14px;border-radius:12px}.pver.good{background:#ebfbee;border:1px solid #b2f2bb}.pout pre{background:#f5f6fa;padding:10px;border-radius:8px;white-space:pre-wrap;margin:4px 0 10px}.perr{background:#fff1f0!important;color:#a61e1e;white-space:pre-wrap;padding:10px;border-radius:8px}.badt{color:#c92a2a}.pdots{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.pdots i{width:14px;height:14px;border-radius:4px;background:#dee2e6}.pdots i.y{background:#2f9e44}.pdots i.n{background:#e03131}.pok{color:#2f9e44;font-weight:700}button.ok{background:#2f9e44}.btnlink{padding:8px 14px;border:1px solid var(--line,#e5e7ef);border-radius:12px;text-decoration:none;color:inherit}
 .appdock{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 9px;border-radius:26px;background:color-mix(in srgb,var(--card,#fff) 72%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,var(--line,#e5e7ef) 80%,transparent);box-shadow:0 18px 40px rgba(20,30,80,.16)}.adhd{font-size:10.5px;font-weight:700;color:var(--mut,#667);letter-spacing:.02em}.adi{position:relative;display:block;opacity:0;animation:adIn .55s cubic-bezier(.2,.9,.3,1.3) forwards,adBob 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*70ms),calc(var(--i)*70ms + .6s + var(--i)*180ms);transition:transform .18s}.adi:hover,.adi:focus-visible{animation-play-state:running,paused}.adi .appico{transition:transform .2s cubic-bezier(.2,.9,.3,1.4),box-shadow .2s}.adi:hover .appico,.adi:focus-visible .appico{transform:scale(1.28) rotate(-4deg);box-shadow:0 10px 22px color-mix(in srgb,var(--ac) 50%,transparent)}.adi:active .appico{transform:scale(1.1)}.adtip{position:absolute;right:calc(100% + 16px);top:50%;transform:translate(8px,-50%);white-space:nowrap;background:#141a2b;color:#fff;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:.18s}.adi:hover .adtip,.adi:focus-visible .adtip{opacity:1;transform:translate(0,-50%)}@keyframes adIn{from{opacity:0;transform:translateX(40px) scale(.6)}to{opacity:1;transform:none}}@keyframes adBob{0%,100%{translate:0 0}50%{translate:0 -5px}}@media (max-width:1439px){.appdock{top:auto;bottom:14px;right:50%;transform:translateX(50%);flex-direction:row;max-width:calc(100vw - 24px);padding:9px 12px;gap:9px}body:has(.appdock) footer{padding-bottom:96px}.adhd{writing-mode:vertical-rl;transform:rotate(180deg)}.adtip{right:50%;top:auto;bottom:calc(100% + 12px);transform:translate(50%,6px)}.adi:hover .adtip,.adi:focus-visible .adtip{transform:translate(50%,0)}@keyframes adIn{from{opacity:0;transform:translateY(30px) scale(.6)}to{opacity:1;transform:none}}}@media (max-width:1439px){.adi .appico{width:40px!important;height:40px!important}}@media (max-width:600px){.appdock{overflow-x:auto}.adtip{display:none}}@media (prefers-reduced-motion:reduce){.adi{animation:none;opacity:1}}@media print{.appdock{display:none}}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.tcls{display:flex;flex-direction:column;gap:8px}.tcode{font:800 30px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;color:var(--pri);background:color-mix(in srgb,var(--pri) 8%,transparent);border-radius:12px;padding:10px 14px;text-align:center}.tcode.sm{font-size:18px;padding:6px 10px}.ttab{border-collapse:collapse;width:100%;font-size:14px;background:var(--card,#fff)}.ttab th,.ttab td{border:1px solid var(--line,#e5e7ef);padding:7px 9px;text-align:center;vertical-align:middle}.ttab th:first-child,.ttab td:first-child{text-align:left;position:sticky;left:0;background:var(--card,#fff);min-width:150px}.ttab th{background:#f3f5fb;font-size:12.5px}.tsm td,.tsm th{padding:4px 5px;font-size:12px;min-width:26px}.tcell{background:color-mix(in srgb,var(--pc) 12%,transparent);border:1px solid color-mix(in srgb,var(--pc) 40%,transparent);color:inherit;border-radius:8px;padding:4px 8px;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;min-width:86px}.tcell span{color:var(--pc);font-weight:700;font-size:12px}.tcell small{font-size:10.5px;color:var(--mut,#667)}.tavg td{background:#f8f9fc;font-weight:600}.tbar{height:6px;background:#e9ecef;border-radius:4px;overflow:hidden;min-width:60px}.tbar i{display:block;height:100%;background:#2f9e44}.ttab .ok{color:#2f9e44;font-weight:800}.ttab .no{color:#e03131}.tans{padding-left:20px}.tans li{margin:8px 0}.tans li p{margin:0 0 2px}.tans li.tok small{color:#2b8a3e}.tans li.tno small{color:#c92a2a}.tanswer{white-space:pre-wrap;background:#f5f6fa;border-radius:8px;padding:8px 10px}.pjoin{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line,#ccd);margin:0 0 18px;background:var(--card,#fff)}.pjoin.on{border-style:solid;border-color:#b2f2bb;background:#ebfbee;justify-content:space-between}
+
+/* ===== ӨНГӨЛӨГ ДИЗАЙН (2026-12) ===== */
+:root{--pri:light-dark(#4f46e5,#8b8cff);--co:#f43f5e;
+--g1:light-dark(#c7d2fe,#312e81);--g2:light-dark(#fbcfe8,#701a75);--g3:light-dark(#a5f3fc,#164e63);--g4:light-dark(#fde68a,#713f12);--g5:light-dark(#bbf7d0,#14532d)}
+body{background:
+ radial-gradient(900px 520px at 8% -6%,color-mix(in srgb,var(--g1) 85%,transparent),transparent 62%),
+ radial-gradient(760px 480px at 96% 4%,color-mix(in srgb,var(--g2) 75%,transparent),transparent 60%),
+ radial-gradient(820px 560px at 85% 70%,color-mix(in srgb,var(--g3) 60%,transparent),transparent 60%),
+ radial-gradient(700px 520px at 4% 82%,color-mix(in srgb,var(--g4) 60%,transparent),transparent 58%),
+ radial-gradient(600px 420px at 45% 45%,color-mix(in srgb,var(--g5) 35%,transparent),transparent 60%),
+ light-dark(#f7f6ff,#080a1c);background-attachment:fixed}
+header{background:light-dark(#ffffffb8,#0a0d22c4)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#4f46e5,#2563eb,#0891b2,#16a34a,#d97706,#ea580c,#e11d48,#db2777,#9333ea,#4f46e5);background-size:200% 100%;animation:hdr 12s linear infinite;opacity:.85}
+@keyframes hdr{to{background-position:200% 0}}
+nav{perspective:520px;padding:8px 4px 10px;gap:6px;mask-image:linear-gradient(90deg,#000 94%,transparent)}
+nav a.nv{--rx:0deg;--ry:0deg;position:relative;gap:6px;color:var(--ink);font-weight:600;font-size:14px;padding:8px 13px;border-radius:13px;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,light-dark(#fff,#141a3a)),color-mix(in srgb,var(--c) 16%,light-dark(#fff,#141a3a)));
+ border:1px solid color-mix(in srgb,var(--c) 26%,transparent);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 30%,transparent),0 6px 14px -8px color-mix(in srgb,var(--c) 60%,transparent);
+ transform-style:preserve-3d;transition:transform .28s cubic-bezier(.2,.9,.3,1.35),box-shadow .25s,background .25s,color .2s;will-change:transform}
+nav a.nv .nvi{font-size:15px;line-height:1;display:inline-block;transform:translateZ(14px);transition:transform .3s cubic-bezier(.2,.9,.3,1.6)}
+nav a.nv::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120px 60px at var(--gx,50%) var(--gy,0%),#ffffff8c,transparent 60%);opacity:0;transition:opacity .25s;pointer-events:none}
+nav a.nv:hover,nav a.nv:focus-visible{color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 80%,#000));
+ transform:translateY(-4px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.07);box-shadow:0 7px 0 color-mix(in srgb,var(--c) 75%,#000),0 16px 24px -10px color-mix(in srgb,var(--c) 80%,transparent)}
+nav a.nv:hover::after,nav a.nv:focus-visible::after{opacity:1}
+nav a.nv:hover .nvi{transform:translateZ(26px) scale(1.25) rotate(-8deg)}
+nav a.nv:active{transform:translateY(0) scale(.97);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 75%,#000)}
+nav a.nv[aria-current]{color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 75%,#fff),var(--c));box-shadow:0 4px 0 color-mix(in srgb,var(--c) 70%,#000),0 10px 18px -10px var(--c)}
+nav a.nvny{background:linear-gradient(135deg,#fff1f2,#dcfce7);border-color:#fda4af}
+nav a.nvny:hover,nav a.nvny[aria-current]{background:linear-gradient(135deg,#e11d48,#be123c 50%,#15803d)}
+@media (prefers-reduced-motion:reduce){nav a.nv,nav a.nv:hover{transform:none;transition:none}header::after{animation:none}}
+.card,.tile,.acard,.plevel{background:light-dark(#ffffffcc,#11163acc);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+.card,.acard{border-color:light-dark(#e7e5ff,#262d63)}
+/* ===== ШИНЭ ЖИЛ ===== */
+.nyband{position:relative;overflow:hidden}
+.nysnow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 140px 80px,#fff,transparent),radial-gradient(3px 3px at 260px 20px,#ffffffcc,transparent),radial-gradient(2px 2px at 380px 120px,#fff,transparent),radial-gradient(3px 3px at 90px 160px,#ffffffb0,transparent),radial-gradient(2px 2px at 320px 200px,#fff,transparent);background-size:420px 240px;animation:snow 14s linear infinite;opacity:light-dark(.9,.6);filter:drop-shadow(0 0 1px #94a3b8)}
+@keyframes snow{to{background-position:60px 240px,-40px 240px,30px 240px,-60px 240px,20px 240px,-20px 240px}}
+.nygrid{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:18px;align-items:start;position:relative}
+@media (max-width:860px){.nygrid{grid-template-columns:1fr}}
+.nytreecard{background:linear-gradient(180deg,#0b1f4d,#13306b 55%,#1d4ed8)!important;color:#fff;border:0}
+.nytreecard textarea{width:100%;margin-top:6px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff18;color:#fff;padding:8px 10px;font:inherit}
+.nytreecard .mut{color:#c7d2fe}
+.nystats{display:flex;justify-content:space-around;text-align:center;margin-bottom:6px}.nystats b{font:800 26px Unbounded,sans-serif;color:#fde047}.nystats small{display:block;font-size:12px;color:#c7d2fe}
+.nytree{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px #0006)}
+.nytree .orn.pop{animation:pop .9s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{opacity:0;transform:scale(.2) translateY(-30px)}100%{opacity:1;transform:none}}
+.nylt{animation:tw 1.6s ease-in-out infinite alternate}@keyframes tw{from{opacity:.35}to{opacity:1;filter:drop-shadow(0 0 4px currentColor)}}
+.nysp{animation:tw 2.4s ease-in-out infinite alternate}.nyglow{animation:tw 2s ease-in-out infinite alternate}
+.nymap{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.nylv{flex-direction:column;align-items:center;gap:2px;padding:12px 6px;min-height:118px;border-radius:16px;background:light-dark(#fff,#151b40);color:var(--ink);border:2px solid var(--line);position:relative;transition:transform .2s cubic-bezier(.2,.9,.3,1.4),box-shadow .2s}
+.nylv .nyn{position:absolute;top:6px;left:9px;font:700 12px Unbounded,sans-serif;color:var(--mut)}.nylv .nye{font-size:30px;line-height:1.1}.nylv small{font-size:11.5px;text-align:center;line-height:1.2}.nylv .nyst{font-size:13px;color:#f59e0b;font-weight:700}
+.nylv.open{border-color:#e11d48;background:linear-gradient(160deg,#fff1f2,#fff);box-shadow:0 6px 0 #fecdd3;animation:bob 2.2s ease-in-out infinite}
+.nylv.open .nyst{color:#e11d48}.nylv.done{border-color:#16a34a;background:linear-gradient(160deg,#dcfce7,light-dark(#fff,#151b40));box-shadow:0 5px 0 #bbf7d0}
+.nylv.lock{opacity:.55;cursor:not-allowed;background:light-dark(#f1f5f9,#11163a)}
+.nylv:not(.lock):hover{transform:translateY(-4px) rotate(-1.5deg)}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.nyplay .nyq{font-family:Onest,sans-serif;font-size:19px;line-height:1.4;margin:14px 0}
+.nyopts{display:grid;gap:10px}.nyopt{justify-content:flex-start;text-align:left;background:light-dark(#fff,#151b40);color:var(--ink);border:2px solid var(--line);font-weight:500;padding:12px 14px}
+.nyopt span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--sur2);font-weight:800;flex:none}
+.nyopt:hover:not(:disabled){border-color:var(--pri);transform:translateX(3px)}
+.nyopt:disabled{opacity:1;cursor:default}.nyq{white-space:pre-line}
+.nyopt.right{border-color:#16a34a;background:#dcfce7;color:#14532d}.nyopt.right span{background:#16a34a;color:#fff}
+.nyopt.wrong{border-color:#e11d48;background:#ffe4e6;color:#881337}.nyopt.wrong span{background:#e11d48;color:#fff}
+.nydots{display:flex;gap:6px;margin-top:10px}.nydots i{flex:1;height:8px;border-radius:6px;background:var(--sur2)}.nydots i.y{background:#16a34a}.nydots i.n{background:#e11d48}.nydots i.c{background:#f59e0b}
+.nytime{height:6px;border-radius:6px;background:var(--sur2);overflow:hidden;margin-top:8px}.nytime i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#f59e0b,#e11d48);animation:tbar 20s linear forwards}@keyframes tbar{from{width:100%}to{width:0}}
+.nyfb{margin:12px 0;padding:10px 14px;border-radius:12px;font-weight:600}.nyfb.ok{background:#dcfce7;color:#14532d}.nyfb.no{background:#ffe4e6;color:#881337}
+.nyres{text-align:center}.nyres .nybig{font-size:64px;animation:pop .8s cubic-bezier(.2,1.6,.4,1)}
+.nyboard{margin-top:16px}.nyrank{list-style:none;padding:0;margin:0}.nyrank li{display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;margin:4px 0;background:var(--sur)}
+.nyrank li.me{background:linear-gradient(90deg,#fef9c3,#fde68a);color:#422006;font-weight:600}.nymed{font-size:18px;text-align:center}.nysc{font:800 16px Unbounded,sans-serif;color:#e11d48}
+.nyconf{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}.nyconf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:conf linear forwards}
+@keyframes conf{to{transform:translateY(105vh) rotate(720deg)}}
 </style>
 </head>
 <body>
@@ -345,7 +415,7 @@ const fname=s=>s.replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').trim();
 
 /* ================= CURRICULUM DOCS ================= */
 let IE=null,IEERR=false;const OFF={ie:null,mt:null};
-const loadOff=k=>fetch(`data/${k}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{OFF[k]=d;if(k==='ie')IE=d;PIDX=null;if(['program','home','parents','test','games','exam'].includes(S.view)&&!$('#modal').classList.contains('open'))render()}).catch(()=>{IEERR=true;if(['program','test','exam'].includes(S.view))render()});
+const loadOff=k=>fetch(`data/${k}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{OFF[k]=d;if(k==='ie')IE=d;PIDX=null;if(['program','home','parents','test','games','exam','newyear','cases'].includes(S.view)&&!$('#modal').classList.contains('open'))render()}).catch(()=>{IEERR=true;if(['program','test','exam'].includes(S.view))render()});
 loadOff('ie');loadOff('mt');
 const HPW={ie:2,mt:1};
 function STRUCT(s,g){
@@ -915,7 +985,7 @@ function exSendStatus(E,A){if(!E.cls)return '';if(A.sent)return '<div class="fla
  return '<div class="flag" style="margin:8px 0">Энэ үнэлгээний дүн багшид цахимаар очно. Нэрээ бүтэн, зөв бичнэ үү.</div>'}
 /* --- програмчлал: ангид нэгдэх --- */
 const pJoin=()=>LS.get('pjoin',null);
-function pJoinBar(){const j=pJoin();if(j)return `<div class="pjoin on"><span>✓ <b>${esc(j.cname)}</b> ангид нэгдсэн · ${esc(j.name)} — бодсон бодлого чинь багшид харагдана.</span><button class="ghost sm" data-pleave="1">Солих</button></div>`;
+function pJoinBar(m){const j=pJoin();if(j)return `<div class="pjoin on"><span>✓ <b>${esc(j.cname)}</b> ангид нэгдсэн · ${esc(j.name)} — ${m==='ny'?'оноо чинь ангийн шилдгийн жагсаалтад орно':'бодсон бодлого чинь багшид харагдана'}.</span><button class="ghost sm" data-pleave="1">Солих</button></div>`;
  return `<div class="pjoin"><span><b>Ангидаа нэгдэх</b> <small class="mut">(багшийн өгсөн 6 оронтой код)</small></span><input id="pjCode" inputmode="numeric" maxlength="6" placeholder="Код" style="width:96px"><input id="pjName" maxlength="60" placeholder="Овог нэр" style="width:180px"><button class="sm" data-pjoin="1">Нэгдэх</button></div>`}
 async function pDoJoin(){const code=($('#pjCode')?.value||'').trim(),name=($('#pjName')?.value||'').trim().replace(/\s+/g,' ');
  if(!/^\d{6}$/.test(code))return toast('6 оронтой кодоо оруулна уу');if(name.length<2)return toast('Нэрээ бүтэн оруулна уу');
@@ -946,7 +1016,7 @@ function vTeacherClass(id){const R=TCH.rep[id];if(!R){tLoadRep(id);return '<sect
  if(R.loading)return '<section class="band"><div class="wrap"><p class="mut">Ачаалж байна…</p></div></section>';
  if(R.err)return `<section class="band"><div class="wrap"><p><a href="#teacher">← Ангиуд</a></p><p class="mut">${esc(R.err)}</p><button data-trep="${id}">Дахин оролдох</button></div></section>`;
  const C=R.class,St=R.students,cols=tAssessCols(R),tab=TCH.tab;
- const tabs=`<div class="seg" role="group" style="margin:6px 0 16px">${[['a','Үнэлгээ'],['p','Програмчлал'],['s','Сурагчид']].map(([k,n])=>`<button data-ttab="${k}" aria-pressed="${tab===k}">${n}</button>`).join('')}</div>`;
+ const tabs=`<div class="seg" role="group" style="margin:6px 0 16px">${[['a','Үнэлгээ'],['p','Програмчлал'],['n','Шинэ жил'],['s','Сурагчид']].map(([k,n])=>`<button data-ttab="${k}" aria-pressed="${tab===k}">${n}</button>`).join('')}</div>`;
  let body='';
  if(tab==='a'){body=!cols.length?'<p class="mut">Одоогоор үнэлгээний дүн ирээгүй байна. «Үнэлгээ» хэсэгт энэ ангийг сонгоод холбоосоо сурагчдад өгнө үү.</p>':
   `<div class="tblwrap"><table class="ttab"><thead><tr><th>Сурагч</th>${cols.map(c=>`<th title="${esc(c.key)}">${esc(c.title)}<br><small class="mut">${c.kind==='gu'?'ГҮ':'Нэгж'} · ${fdate(c.first)}</small></th>`).join('')}</tr></thead><tbody>${St.map(s=>`<tr><td>${esc(s.name)}</td>${cols.map(c=>{const r=tLatest(R,s.id,c.key);if(!r)return '<td class="mut">—</td>';const p=pct(r.score,r.max),om=r.detail&&r.detail.openMax;return `<td><button class="tcell" data-tres="${r.id}" style="--pc:${pcol(p)}"><b>${r.score}/${r.max}</b> <span>${p}%</span>${om?`<small>+ задгай ${om} оноо</small>`:''}</button></td>`}).join('')}</tr>`).join('')}
@@ -956,6 +1026,7 @@ function vTeacherClass(id){const R=TCH.rep[id];if(!R){tLoadRep(id);return '<sect
   `<div class="tblwrap"><table class="ttab"><thead><tr><th>Сурагч</th>${PRG.map((L,i)=>`<th>${i+1}. ${esc(L.n)}<br><small class="mut">${L.lessons.reduce((a,l)=>a+l.probs.length,0)} бодлого</small></th>`).join('')}<th>Нийт</th><th>Оролдлого</th></tr></thead><tbody>${St.map(s=>{const m=by[s.id]||{};let tot=0,att=0;Object.values(m).forEach(x=>{att+=x.attempts;if(x.solved_at)tot++});
    return `<tr><td>${esc(s.name)}</td>${PRG.map(L=>{const ps=L.lessons.flatMap(l=>l.probs),n=ps.filter(p=>m[p.id]&&m[p.id].solved_at).length;return `<td><div class="tbar"><i style="width:${pct(n,ps.length)}%"></i></div><small>${n}/${ps.length}</small></td>`}).join('')}<td><b>${tot}</b></td><td>${att}</td></tr>`}).join('')}</tbody></table></div>
   <details style="margin-top:14px"><summary>Бодлого тус бүрээр</summary><div class="tblwrap"><table class="ttab tsm"><thead><tr><th>Сурагч</th>${P.flatMap(x=>x.l.probs).map(p=>`<th title="${esc(p.t)}">${p.id.slice(1)}</th>`).join('')}</tr></thead><tbody>${St.map(s=>{const m=by[s.id]||{};return `<tr><td>${esc(s.name)}</td>${P.flatMap(x=>x.l.probs).map(p=>{const x=m[p.id];return `<td title="${x?`${x.attempts} оролдлого, ${x.best}/${x.total} тест`:''}">${x?x.solved_at?'<span class="ok">✓</span>':'<span class="no">✗</span>':''}</td>`}).join('')}</tr>`}).join('')}</tbody></table></div><p class="small mut">✓ — бодсон, ✗ — оролдсон боловч бүх тест давж чадаагүй. Дугаар дээр хулганаар очиход бодлогын нэр гарна.</p></details>`}
+ if(tab==='n'){const N=R.ny||[],nm=Object.fromEntries(St.map(x=>[x.id,x.name])),med=['🥇','🥈','🥉'];body=!N.length?'<p class="mut">«Хүслийн шинэ жил» тоглоомд энэ ангийн кодоор нэгдсэн сурагч шат давж амжаагүй байна.</p>':`<table class="ttab"><thead><tr><th>Байр</th><th>Сурагч</th><th>Хичээл</th><th>Давсан шат</th><th>Од</th><th>Оноо</th></tr></thead><tbody>${N.map((x,i)=>`<tr><td>${med[i]||i+1}</td><td>${esc(nm[x.student_id]||'')}</td><td>${subjShort(x.subj)} ${x.grade}</td><td>${x.levels}/10</td><td>⭐ ${x.stars}</td><td><b>${x.score}</b></td></tr>`).join('')}</tbody></table>`}
  if(tab==='s')body=!St.length?'<p class="mut">Сурагч алга. Сурагч анх дүн илгээх эсвэл програмчлалд нэгдэхэд автоматаар нэмэгдэнэ.</p>':`<table class="ttab"><thead><tr><th>№</th><th>Сурагч</th><th>Бүртгэгдсэн</th><th></th></tr></thead><tbody>${St.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.name)}</td><td>${fdate(s.created)}</td><td><button class="ghost sm" data-tsdel="${s.id}" data-tname="${esc(s.name)}">Хасах</button></td></tr>`).join('')}</tbody></table><p class="small mut">Нэг сурагч нэрээ өөрөөр бичвэл тусдаа мөр болно. Илүү мөрийг хасаж болно (түүний дүн хамт устна).</p>`;
  return `<section class="band"><div class="wrap"><p class="small"><a href="#teacher">← Ангиуд</a></p>${head(esc(C.name),`${SUBJ[C.subj]} · ${C.grade}-р анги · ${St.length} сурагч`,`<div class="row" style="gap:8px;align-items:center"><span class="tcode sm" title="Ангийн код">${C.code}</span><button class="ghost" data-trep="${id}">↻ Шинэчлэх</button><button data-tcsv="${id}">Excel (CSV) татах</button></div>`)}${tabs}${body}</div></section>`}
 function tResModal(rid){const id=+S.tview,R=TCH.rep[id];const r=R&&R.results.find(x=>x.id===rid);if(!r)return;const s=R.students.find(x=>x.id===r.student_id)||{},D=r.detail||{};
@@ -992,8 +1063,107 @@ async function tClick(t,d){
 
 const TKEYS=['tlogin','treg','tlogout','treload','tcreate','tdel','trep','ttab','tres','tresdel','tsdel','tcsv','tapi','tping','pjoin','pleave'];
 const tHas=(t,d)=>t.id==='exResend'||TKEYS.some(k=>d[k]!==undefined);
+/* ================= ХҮСЛИЙН ШИНЭ ЖИЛ ================= */
+const NYL=10,NYQ=5;
+const NYORN=[
+ {n:'Цасан ширхэг',e:'❄️',d:'Анхны шатыг давлаа!'},{n:'Улаан бөмбөлөг',e:'🔴',d:'Гацуур өнгө оров.'},{n:'Алтан хонх',e:'🔔',d:'Хонх жингэнэв.'},
+ {n:'Чихэр таяг',e:'🍬',d:'Амтлаг шагнал.'},{n:'Алтан бөмбөлөг',e:'🟡',d:'Гялалзаж байна.'},{n:'Гэрлэн гирлянд',e:'💡',d:'Гацуур гэрэлтэв.'},
+ {n:'Бэлэгнүүд',e:'🎁',d:'Гацуурын доор бэлэг.'},{n:'Мөнгөн тууз',e:'🎀',d:'Гацуурыг ороов.'},{n:'Хүслийн захидал',e:'💌',d:'Хүсэл чинь өлгөгдлөө.'},{n:'Оргилын од',e:'⭐',d:'Гацуур бүрэн чимэглэгдлээ!'}];
+const nyKey=(s,g)=>`ny_${s}_${g}`;
+const nySt=(s,g)=>{const x=LS.get(nyKey(s,g),{});x.best=x.best||[];x.stars=x.stars||[];x.wish=x.wish||'';return x};
+const nyPassed=st=>st.stars.filter(v=>v>0).length;
+const nyTotal=st=>st.best.reduce((a,b)=>a+(b||0),0);
+const nyStarSum=st=>st.stars.reduce((a,b)=>a+(b||0),0);
+const NY={play:null,res:null,board:{},boardT:{},fresh:-1};
+function nyPool(s,g){const st=STRUCT(s,g);if(!st)return [];return st.units.flatMap((u,ui)=>unitMC(s,g,ui).filter(q=>q.o&&q.o.length>=2&&q.o[q.a]!==undefined).map(q=>({...q,ui})))}
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function nyLevelQs(s,g,k){const P=nyPool(s,g);if(!P.length)return [];let pick;
+ if(k===NYL-1)pick=shuf(P).slice(0,NYQ);else{const n=P.length,a=Math.floor(k*n/(NYL-1)),b=Math.max(a+NYQ,Math.floor((k+1)*n/(NYL-1)));const ch=P.slice(a,Math.min(b,n));pick=shuf(ch.length>=NYQ?ch:[...ch,...shuf(P.filter(x=>!ch.includes(x)))]).slice(0,NYQ)}
+ return pick.map(q=>{const ord=shuf(q.o.map((_,i)=>i));return {q:q.q,o:ord.map(i=>q.o[i]),a:ord.indexOf(q.a),ui:q.ui}})}
+function nyTreeSVG(st){const L=nyPassed(st),has=k=>(st.stars[k]||0)>0,fr=k=>NY.fresh===k?' pop':'',spark=nyStarSum(st);
+ const ball=(x,y,c,r=8)=>`<g><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.3}" fill="#fff" opacity=".7"/><rect x="${x-2.5}" y="${y-r-4}" width="5" height="4" rx="1" fill="#c9a227"/></g>`;
+ const flake=(x,y)=>`<g stroke="#fff" stroke-width="2" stroke-linecap="round" transform="translate(${x} ${y})"><path d="M0-8V8M-7-4L7 4M-7 4L7-4"/><circle r="2" fill="#fff"/></g>`;
+ const bell=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-9 6C-9-6-6-11 0-11S9-6 9 6Z" fill="#f5b700"/><rect x="-11" y="5" width="22" height="4" rx="2" fill="#e09b00"/><circle cy="11" r="3" fill="#b07800"/><path d="M-4-7Q-6 0-5 4" stroke="#fff6" stroke-width="2" fill="none"/></g>`;
+ const cane=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 14V-6A6 6 0 0 1 12-6" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0 14V-6A6 6 0 0 1 12-6" stroke="#e11d48" stroke-width="5" fill="none" stroke-dasharray="4 4" stroke-linecap="round"/></g>`;
+ const gift=(x,y,w,h,c,r)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/><rect x="${x+w/2-3}" y="${y}" width="6" height="${h}" fill="${r}"/><rect x="${x}" y="${y+h/2-3}" width="${w}" height="6" fill="${r}"/><path d="M${x+w/2} ${y}c-8-10-16-2-6 0M${x+w/2} ${y}c8-10 16-2 6 0" stroke="${r}" stroke-width="3" fill="none"/></g>`;
+ const lights=[[118,128],[138,134],[160,137],[182,134],[202,128],[100,200],[125,208],[150,212],[175,212],[200,208],[222,200],[80,290],[108,298],[136,302],[164,303],[192,302],[220,298],[244,290]];
+ const lc=['#ff4d6d','#ffd60a','#4cc9f0','#80ed99','#c77dff'];
+ const sparks=Array.from({length:Math.min(spark,30)},(_,i)=>{const a=i*137.5*Math.PI/180,r=40+((i*53)%120);return `<circle class="nysp" cx="${160+Math.cos(a)*r*.9}" cy="${200+Math.sin(a)*r*.75}" r="1.8" fill="#fff" style="animation-delay:${(i%7)*.4}s"/>`}).join('');
+ return `<svg viewBox="0 0 320 400" class="nytree" role="img" aria-label="Гацуур: ${L} чимэглэл">
+ <defs><linearGradient id="tg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2fbf71"/><stop offset="1" stop-color="#0b7a43"/></linearGradient><radialGradient id="sg"><stop offset="0" stop-color="#fff7b0"/><stop offset=".5" stop-color="#ffd60a"/><stop offset="1" stop-color="#ffd60a" stop-opacity="0"/></radialGradient></defs>
+ <ellipse cx="160" cy="372" rx="130" ry="14" fill="#0003"/>
+ <rect x="146" y="305" width="28" height="48" rx="4" fill="#8b5a2b"/><rect x="128" y="340" width="64" height="26" rx="5" fill="#b8322a"/><rect x="128" y="340" width="64" height="6" fill="#d94a3f"/>
+ <polygon points="160,52 108,142 212,142" fill="url(#tg)"/><polygon points="160,98 82,222 238,222" fill="url(#tg)"/><polygon points="160,168 52,312 268,312" fill="url(#tg)"/>
+ <path d="M108 142Q160 152 212 142M82 222Q160 236 238 222M52 312Q160 328 268 312" stroke="#0a6b3a" stroke-width="3" fill="none" opacity=".5"/>
+ ${has(7)?`<g class="orn${fr(7)}"><path d="M120 110Q170 128 196 116M96 178Q160 204 220 186M72 262Q160 296 250 270" stroke="#e5e7eb" stroke-width="4" fill="none" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M120 110Q170 128 196 116M96 178Q160 204 220 186M72 262Q160 296 250 270" stroke="#cbd5e1" stroke-width="2" fill="none"/></g>`:''}
+ ${has(5)?`<g class="orn${fr(5)}"><path d="M114 126Q160 144 206 126M96 198Q160 222 224 198M74 288Q160 318 246 288" stroke="#1e293b" stroke-width="1.5" fill="none"/>${lights.map(([x,y],i)=>`<circle class="nylt" cx="${x}" cy="${y-6}" r="4.5" fill="${lc[i%5]}" style="animation-delay:${(i%5)*.3}s"/>`).join('')}</g>`:''}
+ ${has(0)?`<g class="orn${fr(0)}">${flake(132,170)}${flake(196,250)}${flake(110,282)}${flake(178,92)}</g>`:''}
+ ${has(1)?`<g class="orn${fr(1)}">${ball(140,118,'#e11d48')}${ball(206,196,'#e11d48')}${ball(96,300,'#e11d48')}${ball(232,300,'#e11d48')}</g>`:''}
+ ${has(2)?`<g class="orn${fr(2)}">${bell(118,212)}${bell(214,276)}</g>`:''}
+ ${has(3)?`<g class="orn${fr(3)}">${cane(170,150)}${cane(86,250)}</g>`:''}
+ ${has(4)?`<g class="orn${fr(4)}">${ball(176,124,'#f5b700',7)}${ball(160,190,'#f5b700',9)}${ball(140,262,'#f5b700',9)}${ball(250,262,'#f5b700',7)}</g>`:''}
+ ${has(8)?`<g class="orn${fr(8)}"><path d="M186 226v12" stroke="#c9a227" stroke-width="1.5"/><g transform="translate(186 252) rotate(-6)"><rect x="-15" y="-11" width="30" height="22" rx="3" fill="#fff"/><path d="M-15-11L0 2 15-11" stroke="#e11d48" stroke-width="2" fill="none"/><path d="M0 4c-3-4-8 0 0 5 8-5 3-9 0-5z" fill="#e11d48"/></g></g>`:''}
+ ${has(6)?`<g class="orn${fr(6)}">${gift(70,330,46,36,'#7c3aed','#fde047')}${gift(200,326,52,40,'#0891b2','#fb7185')}${gift(240,346,34,22,'#e11d48','#fde047')}</g>`:''}
+ ${has(9)?`<g class="orn${fr(9)}"><circle cx="160" cy="46" r="34" fill="url(#sg)" class="nyglow"/><path d="M160 22l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#ffd60a" stroke="#f59e0b" stroke-width="2"/></g>`:`<path d="M160 30l6 13 14 2-10 9 2 14-12-7-12 7 2-14-10-9 14-2z" fill="none" stroke="#ffffff55" stroke-width="2" stroke-dasharray="3 3"/>`}
+ ${sparks}</svg>`}
+function nyBoard(s,g){const j=pJoin();if(!j)return `<div class="card nyboard"><h3>🏆 Ангийн шилдгүүд</h3><p class="small mut">Багшийн өгсөн ангийн кодоор нэгдвэл ангийнхантайгаа өрсөлдөнө.</p>${pJoinBar('ny')}</div>`;
+ const k=`${j.code}_${s}_${g}`,B=NY.board[k];if(!B||Date.now()-(NY.boardT[k]||0)>30000){NY.boardT[k]=Date.now();api(`/api/ny/${j.code}?subj=${s}&grade=${g}`,{quiet:1}).then(r=>{NY.board[k]=r;if(S.view==='newyear'&&!NY.play)rerender()}).catch(e=>{NY.board[k]={err:e.message};if(S.view==='newyear'&&!NY.play)rerender()})}
+ const me=nkeyC(j.name),med=['🥇','🥈','🥉'];
+ return `<div class="card nyboard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">🏆 ${esc(j.cname)} ангийн шилдгүүд</h3><button class="ghost sm" data-pleave="1">Солих</button></div><p class="small mut" style="margin:4px 0 10px">${SUBJ[s]} · ${g}-р анги</p>
+ ${!B?'<p class="small mut">Ачаалж байна…</p>':B.err?`<p class="small mut">${esc(B.err)}</p>`:!B.top.length?'<p class="small mut">Одоогоор хэн ч шат давж амжаагүй байна. Чи анхных нь бол!</p>':`<ol class="nyrank">${B.top.slice(0,10).map((r,i)=>`<li class="${nkeyC(r.name)===me?'me':''}"><span class="nymed">${med[i]||i+1}</span><b>${esc(r.name)}</b><span class="small">🎄 ${r.levels}/10 · ⭐ ${r.stars}</span><span class="nysc">${r.score}</span></li>`).join('')}</ol>`}</div>`}
+const nkeyC=n=>String(n||'').toLocaleLowerCase().replace(/\s+/g,' ').trim();
+function vNewYear(){const s=S.subj,g=+S.grade;if(!STRUCT(s,g))return '<section class="band"><div class="wrap"><p class="mut">Ачаалж байна…</p></div></section>';
+ const st=nySt(s,g),L=nyPassed(st),tot=nyTotal(st);
+ return `<section class="band nyband"><div class="nysnow" aria-hidden="true"></div><div class="wrap">${head('🎄 Хүслийн шинэ жил',`Хичээлийн асуултад зөв хариулж шат ахих бүрт гацуураа нэг чимэглэлээр чимэглэ. 10 шат, шат бүр ${NYQ} асуулттай. Оноо цуглуулж ангидаа шилдэг нь болоорой!`)}
+ <div class="row" style="margin-bottom:18px;gap:14px">${subjSeg()}${gradePins()}</div>
+ <div class="nygrid"><div class="card nytreecard"><div class="nystats"><div><b>${L}</b>/10<small>шат</small></div><div><b>${nyStarSum(st)}</b>/30<small>од</small></div><div><b>${tot}</b><small>оноо</small></div></div>${nyTreeSVG(st)}
+ <label class="small" for="nyWish"><b>💌 Миний шинэ жилийн хүсэл</b></label><textarea id="nyWish" data-nywish="1" rows="2" maxlength="200" placeholder="Шинэ онд би …">${esc(st.wish)}</textarea><p class="small mut" style="margin:4px 0 0">Хүсэл чинь зөвхөн энэ төхөөрөмжид хадгалагдана.</p></div>
+ <div>${NY.play?nyPlayHTML():NY.res?nyResHTML():nyMapHTML(s,g,st)}${NY.play?'':nyBoard(s,g)}</div></div></div></section>`}
+function nyMapHTML(s,g,st){const unl=k=>k===0||(st.stars[k-1]||0)>0;
+ return `<div class="card"><h3 style="margin-top:0">Шатууд</h3><div class="nymap">${NYORN.map((o,k)=>{const u=unl(k),sv=st.stars[k]||0;return `<button class="nylv ${sv?'done':u?'open':'lock'}" ${u?`data-nyplay="${k}"`:'disabled'} aria-label="${k+1}-р шат: ${o.n}${sv?', '+sv+' од':u?'':' (түгжээтэй)'}"><span class="nyn">${k+1}</span><span class="nye">${u||sv?o.e:'🔒'}</span><small>${o.n}</small><span class="nyst">${sv?'★'.repeat(sv)+'☆'.repeat(3-sv):u?'Тоглох':''}</span></button>`}).join('')}</div>
+ <p class="small mut" style="margin:10px 0 0">Шат давахад ${NYQ}-аас дор хаяж 3 асуултад зөв хариулна. 4 зөв бол ★★, бүгд зөв бол ★★★. Хурдан хариулбал нэмэлт оноо авна. Давсан шатаа дахин тоглож оноогоо ахиулж болно.</p></div>`}
+function nyStart(k){const s=S.subj,g=+S.grade,qs=nyLevelQs(s,g,k);if(qs.length<NYQ)return toast('Энэ ангид хангалттай асуулт алга');
+ NY.res=null;NY.fresh=-1;NY.play={s,g,k,qs,i:0,ok:0,score:0,t0:Date.now(),pick:null};rerender();scrollTo({top:$('.nygrid')?.offsetTop-90||0,behavior:'smooth'})}
+function nyPlayHTML(){const P=NY.play,q=P.qs[P.i],o=NYORN[P.k];
+ return `<div class="card nyplay"><div class="row" style="justify-content:space-between"><span class="tag mt">${P.k+1}-р шат · ${o.e} ${o.n}</span><span class="small"><b>${P.i+1}</b>/${P.qs.length} · ${P.score} оноо</span></div>
+ <div class="nydots">${P.qs.map((_,i)=>`<i class="${i<P.i?(P.ans&&P.ans[i]?'y':'n'):i===P.i?'c':''}"></i>`).join('')}</div>
+ <div class="nytime">${P.pick!==null?`<i style="animation:none;width:${Math.max(0,100-P.sec/20*100)}%"></i>`:`<i style="animation-delay:-${((Date.now()-P.t0)/1000).toFixed(2)}s"></i>`}</div>
+ <h3 class="nyq">${esc(q.q)}</h3><div class="nyopts">${q.o.map((t,i)=>{let c='';if(P.pick!==null){if(i===q.a)c='right';else if(i===P.pick)c='wrong'}return `<button class="nyopt ${c}" data-nyopt="${i}" ${P.pick!==null?'disabled':''}><span>${ABC[i]}</span>${esc(t)}</button>`}).join('')}</div>
+ ${P.pick!==null?`<div class="nyfb ${P.pick===q.a?'ok':'no'}">${P.pick===q.a?`✓ Зөв! +${P.last} оноо`:`✗ Зөв хариулт: ${esc(q.o[q.a])}`}</div><button data-nynext="1">${P.i+1<P.qs.length?'Дараагийн асуулт →':'Дүнгээ харах'}</button>`:''}
+ <button class="ghost sm" data-nyquit="1" style="margin-top:10px">Шатнаас гарах</button></div>`}
+function nyAnswer(i){const P=NY.play;if(!P||P.pick!==null)return;const q=P.qs[P.i],sec=(Date.now()-P.t0)/1000,ok=i===q.a;P.pick=i;P.sec=sec;P.ans=P.ans||[];P.ans[P.i]=ok;P.last=ok?100+Math.max(0,Math.round((20-sec)*5)):0;if(ok){P.ok++;P.score+=P.last}rerender()}
+function nyNext(){const P=NY.play;if(!P)return;if(P.i+1<P.qs.length){P.i++;P.pick=null;P.t0=Date.now();rerender();return}
+ const st=nySt(P.s,P.g),stars=P.ok>=5?3:P.ok>=4?2:P.ok>=3?1:0,wasNew=!(st.stars[P.k]>0)&&stars>0;
+ if(stars>(st.stars[P.k]||0))st.stars[P.k]=stars;if(stars>0&&P.score>(st.best[P.k]||0))st.best[P.k]=P.score;LS.set(nyKey(P.s,P.g),st);
+ NY.res={k:P.k,ok:P.ok,score:P.score,stars,wasNew,best:st.best[P.k]||0};NY.fresh=wasNew?P.k:-1;NY.play=null;
+ const j=pJoin();if(j&&stars>0){api('/api/ny',{method:'POST',quiet:1,body:{code:j.code,name:j.name,subj:P.s,grade:P.g,levels:nyPassed(st),score:nyTotal(st),stars:nyStarSum(st)}}).then(()=>{NY.boardT={};if(S.view==='newyear'&&!NY.play)rerender()}).catch(()=>{})}
+ rerender();if(wasNew)nyConfetti()}
+function nyResHTML(){const R=NY.res,o=NYORN[R.k],pass=R.stars>0,last=R.k===NYL-1;
+ return `<div class="card nyres ${pass?'ok':'no'}"><div class="nybig">${pass?o.e:'🙈'}</div><h3>${pass?(R.wasNew?`Шинэ чимэглэл: ${o.n}!`:`${R.k+1}-р шатыг дахин давлаа!`):'Энэ удаа дутлаа'}</h3>
+ <p>${R.ok}/${NYQ} зөв · <b>${R.score}</b> оноо${pass?` · ${'★'.repeat(R.stars)}${'☆'.repeat(3-R.stars)}`:''}</p><p class="mut small">${pass?(R.wasNew?o.d:`Энэ шатны шилдэг оноо: ${R.best}`):'Шат давахад дор хаяж 3 зөв хариулт хэрэгтэй. Сурах бичгээ сэргээгээд дахин оролдоорой!'}</p>
+ <div class="row" style="justify-content:center;gap:8px">${pass&&!last?`<button data-nyplay="${R.k+1}">Дараагийн шат →</button>`:''}<button class="${pass&&!last?'ghost':''}" data-nyplay="${R.k}">Дахин тоглох</button><button class="ghost" data-nyback="1">Шатууд</button></div>${pass&&last?'<p style="margin-top:12px"><b>🎉 Баяр хүргэе! Гацуур чинь бүрэн чимэглэгдлээ. Шинэ оны мэнд!</b></p>':''}</div>`}
+function nyConfetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='nyconf';c.setAttribute('aria-hidden','true');
+ const col=['#ff4d6d','#ffd60a','#4cc9f0','#80ed99','#c77dff','#ff9f1c'];c.innerHTML=Array.from({length:70},(_,i)=>`<i style="left:${Math.random()*100}%;background:${col[i%6]};animation-delay:${Math.random()*.6}s;animation-duration:${2+Math.random()*1.5}s;transform:rotate(${Math.random()*360}deg)"></i>`).join('');
+ document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}
+function nyClick(t,d){
+ if(d.nyplay!==undefined){nyStart(+d.nyplay);return true}
+ if(d.nyopt!==undefined){nyAnswer(+d.nyopt);return true}
+ if(d.nynext){nyNext();return true}
+ if(d.nyquit){NY.play=null;rerender();return true}
+ if(d.nyback){NY.res=null;NY.fresh=-1;rerender();return true}
+ return false}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.nywish){const st=nySt(S.subj,+S.grade);st.wish=t.value.slice(0,200);LS.set(nyKey(S.subj,+S.grade),st)}});
+document.addEventListener('keydown',e=>{if(S.view!=='newyear'||!NY.play||/INPUT|TEXTAREA/.test(e.target.tagName))return;const P=NY.play;
+ const m={'1':0,'2':1,'3':2,'4':3,'а':0,'б':1,'в':2,'г':3,'a':0,'b':1,'c':2,'d':3}[e.key.toLowerCase()];
+ if(P.pick===null&&m!==undefined&&m<P.qs[P.i].o.length){e.preventDefault();nyAnswer(m)}else if(P.pick!==null&&e.key==='Enter'){e.preventDefault();nyNext()}});
+
+const NAVC={home:'#4f46e5',newyear:'#e11d48',program:'#2563eb',test:'#0891b2',materials:'#0d9488',lab:'#16a34a',code:'#65a30d',games:'#d97706',typing:'#ea580c',cases:'#db2777',parents:'#9333ea',teacher:'#7c3aed'};
+const NAVI={home:'🏠',newyear:'🎄',program:'📚',test:'📝',materials:'🗂️',lab:'🧊',code:'💻',games:'🎮',typing:'⌨️',cases:'💬',parents:'👪',teacher:'🧑‍🏫'};
+(()=>{const nv=document.getElementById('nav');if(!nv||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ nv.addEventListener('pointermove',e=>{const a=e.target.closest('a.nv');if(!a)return;const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;a.style.setProperty('--rx',((.5-y)*26).toFixed(1)+'deg');a.style.setProperty('--ry',((x-.5)*30).toFixed(1)+'deg');a.style.setProperty('--gx',(x*100).toFixed(0)+'%');a.style.setProperty('--gy',(y*100).toFixed(0)+'%')});
+ nv.addEventListener('pointerout',e=>{const a=e.target.closest('a.nv');if(a&&!a.contains(e.relatedTarget)){a.style.removeProperty('--rx');a.style.removeProperty('--ry')}})})();
 /* ================= VIEWS ================= */
-const VIEWS=[['home','Нүүр'],['program','Хөтөлбөр'],['test','Үнэлгээ'],['materials','Материал'],['lab','3D лаб'],['code','Програмчлал'],['games','Тоглоом'],['typing','Шивэх дасгал'],['cases','Кейс'],['parents','Эцэг эх'],['teacher','Миний анги']];
+const VIEWS=[['home','Нүүр'],['newyear','Хүслийн шинэ жил'],['program','Хөтөлбөр'],['test','Үнэлгээ'],['materials','Материал'],['lab','3D лаб'],['code','Програмчлал'],['games','Тоглоом'],['typing','Шивэх дасгал'],['cases','Кейс'],['parents','Эцэг эх'],['teacher','Миний анги']];
 const subjSeg=()=>`<div class="seg" role="group" aria-label="Хичээл">${Object.keys(SUBJ).map(k=>`<button data-subj="${k}" aria-pressed="${S.subj===k}">${SUBJ[k]}</button>`).join('')}</div>`;
 const gradePins=()=>`<div class="pins" role="group" aria-label="Анги">${[6,7,8,9,10,11,12].map(g=>`<button data-grade="${g}" aria-pressed="${S.grade==g}" aria-label="${g}-р анги">${g}</button>`).join('')}</div>`;
 const picker=()=>`<div class="row" style="margin-bottom:22px;gap:14px">${subjSeg()}${gradePins()}</div>`;
@@ -1612,8 +1782,8 @@ function vLab(){const L=labsFor(S.subj,S.grade),M=curLab();
 /* ================= ROUTER & EVENTS ================= */
 function render(){
  const v=decodeURIComponent((location.hash||'#home').slice(1));S.view=v.startsWith('exam/')?'exam':v.startsWith('code/')?'code':v.startsWith('teacher/')?'teacher':VIEWS.some(x=>x[0]===v)?v:'home';S.codeL=v.startsWith('code/')?v.slice(5):null;S.tview=v.startsWith('teacher/')?v.slice(8):null;S.exam=S.view==='exam'?v:null;
- $('#nav').innerHTML=VIEWS.map(([k,n])=>`<a href="#${k}" ${S.view===k?'aria-current="page"':''}>${n}</a>`).join('');
- $('#app').innerHTML=S.view==='exam'?vExam(S.exam):{home:vHome,program:vProgram,test:vTest,materials:vMaterials,lab:vLab,games:vGames,typing:vTyping,code:vCode,teacher:vTeacher,cases:vCases,parents:vParents}[S.view]();
+ $('#nav').innerHTML=VIEWS.map(([k,n])=>`<a href="#${k}" class="nv${k==='newyear'?' nvny':''}" style="--c:${NAVC[k]||'#4f46e5'}" ${S.view===k?'aria-current="page"':''}><span class="nvi" aria-hidden="true">${NAVI[k]||''}</span>${n}</a>`).join('');
+ $('#app').innerHTML=S.view==='exam'?vExam(S.exam):{home:vHome,program:vProgram,test:vTest,materials:vMaterials,lab:vLab,games:vGames,typing:vTyping,code:vCode,teacher:vTeacher,newyear:vNewYear,cases:vCases,parents:vParents}[S.view]();
  if(S.view==='home'){mount3D('stageHome');homeAnim()}if(S.view==='lab')mount3D('stageLab');if(S.view==='games')startGame();if(S.view==='exam')exTick();if(S.view==='typing')initTyping();
  $('#nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});
 }
@@ -1678,6 +1848,7 @@ document.addEventListener('click',e=>{
  if(t.id==='tCustom'){const v=($('#tcx').value||'').replace(/\s+/g,' ').trim().slice(0,600);if(!v)return toast('Текст оруулна уу');TL.lang=/[а-яёөү]/i.test(v)?'mn':'en';TL.id='custom';TL.text=v;render();$('#tin')?.focus({preventScroll:true});return}
  if(progClick(t,d))return;
  if(tHas(t,d)){tClick(t,d);return}
+ if(nyClick(t,d))return;
  if(d.case)return openCase(d.case);
  if(d.vote!==undefined){LS.set('vote_'+d.cid,+d.vote);return openCase(d.cid)}
 });

@@ -38,6 +38,10 @@ CREATE TABLE IF NOT EXISTS prog(
   student_id INT REFERENCES students(id) ON DELETE CASCADE, pid TEXT NOT NULL,
   attempts INT DEFAULT 0, best INT DEFAULT 0, total INT DEFAULT 0, solved_at TIMESTAMPTZ,
   updated TIMESTAMPTZ DEFAULT now(), PRIMARY KEY(student_id, pid));
+CREATE TABLE IF NOT EXISTS ny(
+  student_id INT REFERENCES students(id) ON DELETE CASCADE, subj TEXT NOT NULL, grade INT NOT NULL,
+  levels INT DEFAULT 0, score INT DEFAULT 0, stars INT DEFAULT 0, updated TIMESTAMPTZ DEFAULT now(),
+  PRIMARY KEY(student_id, subj, grade));
 `;
 
 const app = express();
@@ -169,7 +173,9 @@ app.get('/api/classes/:id/report', wrap(auth), wrap(async (req, res) => {
     FROM results r JOIN students s ON s.id=r.student_id WHERE s.class_id=$1 ORDER BY r.created`, [c.id]);
   const pg = await q(`SELECT p.student_id, p.pid, p.attempts, p.best, p.total, p.solved_at
     FROM prog p JOIN students s ON s.id=p.student_id WHERE s.class_id=$1`, [c.id]);
-  res.json({ class: c, students: st.rows, results: rs.rows, prog: pg.rows });
+  const ny = await q(`SELECT n.student_id, n.subj, n.grade, n.levels, n.score, n.stars, n.updated
+    FROM ny n JOIN students s ON s.id=n.student_id WHERE s.class_id=$1 ORDER BY n.score DESC`, [c.id]);
+  res.json({ class: c, students: st.rows, results: rs.rows, prog: pg.rows, ny: ny.rows });
 }));
 app.delete('/api/students/:id', wrap(auth), wrap(async (req, res) => {
   const id = int(req.params.id, 1, 2e9);
@@ -215,6 +221,29 @@ app.post('/api/prog', limit(120, 60000), wrap(async (req, res) => {
     ON CONFLICT(student_id, pid) DO UPDATE SET attempts=prog.attempts+1, best=GREATEST(prog.best, EXCLUDED.best),
       total=EXCLUDED.total, solved_at=COALESCE(prog.solved_at, EXCLUDED.solved_at), updated=now()`, [sid, pid, passed, total]);
   res.json({ ok: true, class: c.name });
+}));
+
+// --- Хүслийн шинэ жил: тоглоомын оноо, ангийн шилдгийн жагсаалт ---
+app.post('/api/ny', limit(60, 60000), wrap(async (req, res) => {
+  const c = await classByCode(req.body.code); if (!c) return bad(res, 'Ангийн код олдсонгүй', 404);
+  const name = str(req.body.name, 60); if (name.length < 2) return bad(res, 'Нэрээ бүтэн оруулна уу');
+  const subj = req.body.subj === 'ie' ? 'ie' : 'mt', grade = int(req.body.grade, 6, 12);
+  const levels = int(req.body.levels, 0, 10), score = int(req.body.score, 0, 10000), stars = int(req.body.stars, 0, 30);
+  if (grade === null || levels === null || score === null || stars === null) return bad(res, 'Өгөгдөл буруу байна');
+  const sid = await studentFor(c.id, name);
+  await q(`INSERT INTO ny(student_id, subj, grade, levels, score, stars) VALUES($1,$2,$3,$4,$5,$6)
+    ON CONFLICT(student_id, subj, grade) DO UPDATE SET levels=GREATEST(ny.levels, EXCLUDED.levels),
+      score=GREATEST(ny.score, EXCLUDED.score), stars=GREATEST(ny.stars, EXCLUDED.stars), updated=now()`,
+    [sid, subj, grade, levels, score, stars]);
+  res.json({ ok: true });
+}));
+app.get('/api/ny/:code', limit(120, 60000), wrap(async (req, res) => {
+  const c = await classByCode(req.params.code); if (!c) return bad(res, 'Ангийн код олдсонгүй', 404);
+  const subj = req.query.subj === 'ie' ? 'ie' : req.query.subj === 'mt' ? 'mt' : c.subj;
+  const grade = int(req.query.grade, 6, 12) ?? c.grade;
+  const r = await q(`SELECT s.name, n.levels, n.score, n.stars FROM ny n JOIN students s ON s.id=n.student_id
+    WHERE s.class_id=$1 AND n.subj=$2 AND n.grade=$3 ORDER BY n.score DESC, n.levels DESC, n.updated ASC LIMIT 30`, [c.id, subj, grade]);
+  res.json({ class: c.name, subj, grade, top: r.rows });
 }));
 
 app.use((err, req, res, next) => { console.error(err); res.status(500).json({ error: 'Серверийн алдаа' }); });
