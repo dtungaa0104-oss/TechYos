@@ -114,7 +114,8 @@ async function studentFor(classId, name) {
 }
 
 // --- эрүүл мэнд ---
-app.get('/', (req, res) => res.type('text').send('ТехЁс API ажиллаж байна'));
+const SITE = process.env.SITE_URL || 'https://techyos.onrender.com';
+app.get('/', (req, res) => res.redirect(302, SITE));
 app.get('/api/health', wrap(async (req, res) => { await q('SELECT 1'); res.json({ ok: true }); }));
 
 // --- багш ---
