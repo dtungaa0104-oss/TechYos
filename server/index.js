@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS ny(
   student_id INT REFERENCES students(id) ON DELETE CASCADE, subj TEXT NOT NULL, grade INT NOT NULL,
   levels INT DEFAULT 0, score INT DEFAULT 0, stars INT DEFAULT 0, updated TIMESTAMPTZ DEFAULT now(),
   PRIMARY KEY(student_id, subj, grade));
+ALTER TABLE teachers ADD COLUMN IF NOT EXISTS sheet_url TEXT;
 `;
 
 const app = express();
@@ -139,7 +140,35 @@ app.post('/api/teacher/login', limit(10, 60000), wrap(async (req, res) => {
 app.post('/api/teacher/logout', wrap(auth), wrap(async (req, res) => {
   await q('DELETE FROM sessions WHERE token=$1', [req.token]); res.json({ ok: true });
 }));
-app.get('/api/me', wrap(auth), (req, res) => res.json({ name: req.teacher.name, email: req.teacher.email }));
+app.get('/api/me', wrap(auth), wrap(async (req, res) => {
+  const r = await q('SELECT sheet_url FROM teachers WHERE id=$1', [req.teacher.id]);
+  res.json({ name: req.teacher.name, email: req.teacher.email, sheet: !!(r.rows[0] && r.rows[0].sheet_url) });
+}));
+
+// --- Google Sheet холболт (Apps Script веб апп) ---
+const SHEET_RE = process.env.ALLOW_ANY_SHEET_URL ? /^https?:\/\/\S+$/ : /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/;
+async function toSheet(url, payload) {
+  if (!url) return { ok: false, error: 'Sheet холбоогүй' };
+  try {
+    const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload), redirect: 'follow', signal: AbortSignal.timeout(20000) });
+    const t = await r.text();
+    return { ok: r.ok && !/error/i.test(t.slice(0, 200)), status: r.status, body: t.slice(0, 200) };
+  } catch (e) { return { ok: false, error: String(e.message || e) }; }
+}
+app.put('/api/teacher/sheet', wrap(auth), limit(20, 60000), wrap(async (req, res) => {
+  const url = str(req.body.url, 300);
+  if (url && !SHEET_RE.test(url)) return bad(res, 'Хаяг буруу байна. Apps Script-ийн «Web app» хаяг https://script.google.com/macros/s/…/exec хэлбэртэй байна.');
+  await q('UPDATE teachers SET sheet_url=$1 WHERE id=$2', [url || null, req.teacher.id]);
+  res.json({ ok: true, sheet: !!url });
+}));
+app.post('/api/teacher/sheet/test', wrap(auth), limit(10, 60000), wrap(async (req, res) => {
+  const r0 = await q('SELECT sheet_url FROM teachers WHERE id=$1', [req.teacher.id]);
+  const url = r0.rows[0] && r0.rows[0].sheet_url; if (!url) return bad(res, 'Эхлээд Sheet-ийн хаягаа хадгална уу');
+  const r = await toSheet(url, { type: 'test', time: new Date().toISOString(), class: 'Туршилт', student: 'Туршилтын сурагч', title: 'Холболтын туршилт', kind: 'Туршилт', score: 1, max: 1, open: '' });
+  if (!r.ok) return bad(res, 'Sheet рүү бичиж чадсангүй: ' + (r.error || ('хариу ' + r.status)) + '. Deploy хийхдээ «Who has access: Anyone» сонгосон эсэхийг шалгана уу.', 502);
+  res.json({ ok: true });
+}));
 
 // --- анги ---
 app.get('/api/classes', wrap(auth), wrap(async (req, res) => {
@@ -211,6 +240,15 @@ app.post('/api/submit', limit(30, 60000), wrap(async (req, res) => {
   const r = await q('INSERT INTO results(student_id, kind, ekey, title, unit, score, max, detail) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id',
     [sid, kind, ekey, str(req.body.title, 200), int(req.body.unit, 0, 100), score, max, detail]);
   res.json({ ok: true, id: r.rows[0].id, class: c.name });
+  // Багшийн Google Sheet рүү (холбосон бол) дэвсгэрт илгээнэ
+  q('SELECT t.sheet_url FROM classes c JOIN teachers t ON t.id=c.teacher_id WHERE c.id=$1', [c.id]).then(x => {
+    const url = x.rows[0] && x.rows[0].sheet_url; if (!url) return;
+    const open = (detail && Array.isArray(detail.open) ? detail.open : []).map((o, i) => String(o.ans || '').trim() ? `${i + 1}) ${String(o.ans).trim().slice(0, 500)}` : '').filter(Boolean).join('\n');
+    const mcOk = detail && Array.isArray(detail.mc) ? detail.mc.filter(m => m.ok).length : null;
+    return toSheet(url, { type: 'result', time: new Date().toISOString(), class: `${c.name} (${c.subj === 'ie' ? 'ИЁЗБ' : 'МТ'} ${c.grade})`,
+      student: name, title: str(req.body.title, 200), kind: kind === 'gu' ? 'Гүйцэтгэлийн үнэлгээ' : 'Нэгжийн үнэлгээ',
+      score, max, mcOk, openMax: detail && detail.openMax || 0, open, cls: detail && detail.cls || '' });
+  }).catch(e => console.error('sheet', e));
 }));
 app.post('/api/prog', limit(120, 60000), wrap(async (req, res) => {
   const c = await classByCode(req.body.code); if (!c) return bad(res, 'Ангийн код олдсонгүй', 404);

@@ -324,6 +324,7 @@ nav a.nvny:hover,nav a.nvny[aria-current]{background:linear-gradient(135deg,#e11
 .nyrank li.me{background:linear-gradient(90deg,#fef9c3,#fde68a);color:#422006;font-weight:600}.nymed{font-size:18px;text-align:center}.nysc{font:800 16px Unbounded,sans-serif;color:#e11d48}
 .nyconf{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}.nyconf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:conf linear forwards}
 @keyframes conf{to{transform:translateY(105vh) rotate(720deg)}}
+.tsteps{padding-left:20px;margin:8px 0 12px}.tsteps li{margin:8px 0;line-height:1.5}.tgas{max-height:240px;overflow:auto;background:#0f1424;color:#e6ebff;padding:10px;border-radius:10px;font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre}.tsheet summary{cursor:pointer;list-style:none}.tsheet summary::-webkit-details-marker{display:none}
 </style>
 </head>
 <body>
@@ -1052,7 +1053,8 @@ async function api(path,o={}){const ctl=new AbortController(),t=setTimeout(()=>c
  finally{clearTimeout(t);clearTimeout(slow)}}
 const rerender=()=>{const y=scrollY;render();scrollTo(0,y)};
 function tLogout(expired){if(TCH.tok&&!expired)api('/api/teacher/logout',{method:'POST',auth:1,quiet:1}).catch(()=>{});TCH.tok='';TCH.name='';TCH.classes=null;TCH.rep={};LS.set('ttok','');LS.set('tname','');if(expired)toast('Нэвтрэх хугацаа дууссан. Дахин нэвтэрнэ үү.');if(S.view==='teacher'||S.view==='test')rerender()}
-async function tLoadClasses(force){if(!TCH.tok||TCH.loading||(TCH.classes&&!force))return;TCH.loading=true;try{TCH.classes=await api('/api/classes',{auth:1})}catch(e){TCH.err=e.message}TCH.loading=false;if(['teacher','test'].includes(S.view))rerender()}
+const GAS_CODE="// ТехЁс → Google Sheet: сурагчдын үнэлгээний дүнг мөр мөрөөр бичнэ.\n// Анги бүр тусдаа хуудсанд (tab) орно.\nfunction doPost(e) {\n  var lock = LockService.getScriptLock();\n  lock.waitLock(25000);\n  try {\n    var d = JSON.parse(e.postData.contents);\n    var ss = SpreadsheetApp.getActiveSpreadsheet();\n    var name = String(d['class'] || 'Дүн').replace(/[\\[\\]\\*\\?\\/\\\\:]/g, ' ').slice(0, 90);\n    var sh = ss.getSheetByName(name) || ss.insertSheet(name);\n    var head = ['Огноо', 'Сурагч', 'Анги, бүлэг', 'Үнэлгээ', 'Төрөл', 'Сонгох (зөв)', 'Автомат оноо', 'Дээд оноо', 'Хувь', 'Задгай даалгавар (дээд оноо)', 'Задгай даалгаврын оноо (багш бөглөнө)', 'Задгай хариултууд'];\n    if (sh.getLastRow() === 0) {\n      sh.appendRow(head);\n      sh.getRange(1, 1, 1, head.length).setFontWeight('bold').setBackground('#e8eaff');\n      sh.setFrozenRows(1);\n    }\n    sh.appendRow([\n      new Date(d.time || new Date()), d.student || '', d.cls || '', d.title || '', d.kind || '',\n      d.mcOk === null || d.mcOk === undefined ? '' : d.mcOk,\n      Number(d.score) || 0, Number(d.max) || 0, d.max ? (Number(d.score) || 0) / Number(d.max) : '',\n      Number(d.openMax) || 0, '', d.open || ''\n    ]);\n    var r = sh.getLastRow();\n    sh.getRange(r, 1).setNumberFormat('yyyy-mm-dd hh:mm');\n    sh.getRange(r, 9).setNumberFormat('0%');\n    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);\n  } finally {\n    lock.releaseLock();\n  }\n}\n\nfunction doGet() {\n  return ContentService.createTextOutput('ТехЁс → Google Sheet холболт ажиллаж байна');\n}\n";
+async function tLoadClasses(force){if(!TCH.tok||TCH.loading||(TCH.classes&&!force))return;TCH.loading=true;try{const [cl,me]=await Promise.all([api('/api/classes',{auth:1}),api('/api/me',{auth:1,quiet:1}).catch(()=>({}))]);TCH.classes=cl;TCH.sheet=!!me.sheet}catch(e){TCH.err=e.message}TCH.loading=false;if(['teacher','test'].includes(S.view))rerender()}
 async function tLoadRep(id){TCH.rep[id]={loading:1};try{TCH.rep[id]=await api(`/api/classes/${id}/report`,{auth:1})}catch(e){TCH.rep[id]={err:e.message}}if(S.view==='teacher')rerender()}
 const subjShort=s=>s==='ie'?'ИЁЗБ':'МТ';
 /* --- үнэлгээний холбоосонд анги сонгох --- */
@@ -1096,6 +1098,15 @@ function vTeacher(){if(!TCH.tok)return vTeacherLogin();if(S.tview)return vTeache
  <div class="card"><h3 style="margin-top:0">Хэрхэн ашиглах вэ?</h3><ol class="small" style="margin:0;padding-left:18px"><li>Анги үүсгэхэд 6 оронтой код гарна.</li><li><b>Үнэлгээ</b> хэсэгт «Дүн цуглуулах анги»-г сонгоод холбоос, QR кодыг сурагчдад өгнө. Сурагч илгээхэд дүн энд автоматаар орно.</li><li><b>Програмчлал</b> хэсэгт сурагчид кодоор ангидаа нэгдэнэ. Бодсон бодлого, оролдлогын тоо энд харагдана.</li><li>Дүнг Excel (CSV) файлаар татаж болно.</li></ol></div></div>
  <h3 style="margin:26px 0 12px">Ангиуд</h3>
  ${!L?`<p class="mut">${TCH.err?esc(TCH.err)+' <button class="sm" data-treload="1">Дахин оролдох</button>':'Ачаалж байна…'}</p>`:!L.length?'<p class="mut">Анги үүсгээгүй байна.</p>':`<div class="grid">${L.map(c=>`<div class="card tcls"><div class="row" style="justify-content:space-between"><span class="tag ${c.subj}">${subjShort(c.subj)} · ${c.grade}-р анги</span><small class="mut">${c.students} сурагч</small></div><h3>${esc(c.name)}</h3><div class="tcode" title="Ангийн код">${c.code}</div><div class="row" style="margin-top:auto;gap:8px"><a class="btn" href="#teacher/${c.id}">Дүн харах</a><button class="ghost" data-tdel="${c.id}" data-tname="${esc(c.name)}">Устгах</button></div></div>`).join('')}</div>`}
+
+ <details class="card tsheet" ${!TCH.sheet||TCH.sheetOpen?'open':''} style="margin-top:22px"><summary><h3 style="display:inline;margin:0">📊 Дүнг Google Sheet-д автоматаар бичих</h3> <span class="tag ${TCH.sheet?'mt':''}" style="margin-left:8px">${TCH.sheet?'✓ Холбогдсон':'Холбоогүй'}</span></summary>
+ <p class="small mut">Холбосны дараа сурагч үнэлгээ илгээх бүрт таны Google Sheet-д нэг мөр нэмэгдэнэ. Анги бүр тусдаа хуудсанд (tab) орно. Өмнө ирсэн дүнг «Дүн харах → Excel (CSV) татах»-аар авна.</p>
+ <ol class="tsteps"><li><a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> дээр дарж шинэ Google Sheet үүсгэнэ, нэр өгнө (жишээ нь «ТехЁс дүн»).</li>
+ <li>Sheet-ийн цэснээс <b>Extensions → Apps Script</b> нээнэ. Тэнд байгаа кодыг бүгдийг устгаад доорх кодыг хуулж тавиад <b>💾 Save</b> дарна.<div class="row" style="gap:8px;margin:8px 0"><button class="sm" data-tgas="1">📋 Кодыг хуулах</button><details class="small"><summary>Кодыг харах</summary><pre class="tgas">${esc(GAS_CODE)}</pre></details></div></li>
+ <li><b>Deploy → New deployment</b> → ⚙ дүрс дээр дарж <b>Web app</b> сонгоно. <b>Execute as: Me</b>, <b>Who has access: Anyone</b> гэж тохируулаад <b>Deploy</b> дарна.</li>
+ <li><b>Authorize access</b> дарж Google бүртгэлээ сонгоно. «Google hasn’t verified this app» гэж гарвал <b>Advanced → Go to … (unsafe) → Allow</b> дарна (энэ нь таны өөрийн скрипт).</li>
+ <li>Гарсан <b>Web app URL</b>-ийг (https://script.google.com/macros/s/…/exec) доор тавиад <b>Хадгалах</b>, дараа нь <b>Туршиж бичих</b> дарна. Sheet-д «Туршилт» хуудас үүсвэл бэлэн.</li></ol>
+ <div class="row" style="gap:8px"><input id="tSheet" placeholder="https://script.google.com/macros/s/…/exec" style="flex:1;min-width:260px"><button data-tsheet="1">Хадгалах</button><button class="ghost" data-tsheettest="1" ${TCH.sheet?'':'disabled'}>Туршиж бичих</button>${TCH.sheet?'<button class="ghost" data-tsheetdel="1">Салгах</button>':''}</div></details>
  <details class="small mut" style="margin-top:24px"><summary>Серверийн тохиргоо</summary><p>Серверийн хаяг: <code>${esc(apiBase())}</code></p><div class="row" style="gap:8px"><input id="tApi" placeholder="${API_DEF}" value="${esc(LS.get('apibase',''))}" style="flex:1"><button class="ghost sm" data-tapi="1">Хадгалах</button><button class="ghost sm" data-tping="1">Шалгах</button></div><p>Энэ тохиргоо зөвхөн таны хөтөчид хамаарна.</p></details>
  </div></section>`}
 function vTeacherLogin(){return `<section class="band"><div class="wrap" style="max-width:880px">${head('Миний анги','Багшийн бүртгэлээр нэвтэрч ангиа үүсгэнэ. Сурагчид бүртгэлгүйгээр ангийн кодоор оролцоно.')}
@@ -1148,12 +1159,15 @@ async function tClick(t,d){
  if(d.tcsv){tCSV(+d.tcsv);return true}
  if(d.tapi){LS.set('apibase',$('#tApi').value.trim());toast('Хадгаллаа');rerender();return true}
  if(d.tping){try{await api('/api/health');toast('Сервер ажиллаж байна ✓')}catch(e){toast(e.message)}return true}
+ if(d.tgas){navigator.clipboard?.writeText(GAS_CODE).then(()=>toast('Код хуулагдлаа. Apps Script-д буулгана уу.'),()=>toast('Хуулж чадсангүй. «Кодыг харах»-аас гараар хуулна уу.'));return true}
+ if(d.tsheet||d.tsheetdel){const url=d.tsheetdel?'':($('#tSheet').value||'').trim();if(d.tsheet&&!url)return toast('Web app URL-аа тавина уу'),true;t.disabled=true;try{const r=await api('/api/teacher/sheet',{method:'PUT',auth:1,body:{url}});TCH.sheet=r.sheet;TCH.sheetOpen=true;toast(r.sheet?'Хадгаллаа. Одоо «Туршиж бичих» дарна уу.':'Sheet салгагдлаа');rerender()}catch(e){toast(e.message);t.disabled=false}return true}
+ if(d.tsheettest){t.disabled=true;try{await api('/api/teacher/sheet/test',{method:'POST',auth:1});toast('✓ Sheet-д туршилтын мөр бичигдлээ!')}catch(e){toast(e.message)}t.disabled=false;return true}
  if(d.pjoin){pDoJoin();return true}
  if(d.pleave){LS.set('pjoin',null);rerender();return true}
  if(t.id==='exResend'){const E=parseExam(S.exam);if(E){const A=LS.get('ex_'+E.key,{});A.sendErr='';A.sending=0;LS.set('ex_'+E.key,A);exSend(E)}return true}
  return false}
 
-const TKEYS=['tlogin','treg','tlogout','treload','tcreate','tdel','trep','ttab','tres','tresdel','tsdel','tcsv','tapi','tping','pjoin','pleave'];
+const TKEYS=['tgas','tsheet','tsheetdel','tsheettest','tlogin','treg','tlogout','treload','tcreate','tdel','trep','ttab','tres','tresdel','tsdel','tcsv','tapi','tping','pjoin','pleave'];
 const tHas=(t,d)=>t.id==='exResend'||TKEYS.some(k=>d[k]!==undefined);
 /* ================= ХҮСЛИЙН ШИНЭ ЖИЛ ================= */
 const NYL=10,NYQ=5;
